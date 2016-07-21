@@ -5,6 +5,7 @@ After opening a connection with SlipStream, the server will "push" new data only
 
 ##Registering a module with the SlipStream global object
 Since there should only ever be one SlipStream object per page and there may be multiple modules per board, you must register a module with the SlipStream object.  The SlipStream.register method takes a json object as the first parameter and a callback function as the second parameter.  The json object consists of: the module id of the module, and the type of module in standard json format:
+
     var module_id = module.getAttribute("guid")
     GlobalSlipStreamObject.register({module_id:'StickyNote'}, function(data){
         var new_sticky_notes = JSON.parse(data);
