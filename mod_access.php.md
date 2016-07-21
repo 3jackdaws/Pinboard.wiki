@@ -22,3 +22,22 @@ $.post("/mod_access.php", {
         me.noteCache = JSON.parse(JSON.parse(JSON.parse(data)[0].data)); //really shitty workaround for garbage data storage practices
         me.refresh();
     });
+
+```
+#Saving or updating a module
+To mod_access.php saving and updating are one and the same.  The 'update' action requires a fourth parameter: data
+
+```javascript
+
+    var json = JSON.stringify(noteStack);
+
+    $.post("/mod_access.php", {
+        action:"update",
+        class: "StickyNote",
+        module:me.mid,
+        data:json
+    }, function(data){
+        console.log(data);
+    });
+
+```
