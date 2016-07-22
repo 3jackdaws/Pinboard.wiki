@@ -19,7 +19,7 @@ $.post("/mod_access.php", {
         class:'StickyNote',
         module:me.mod_id
     }, function(data){   //get module, parse new notes, refresh on-screen content
-        me.noteCache = JSON.parse(data).data; //really shitty workaround for garbage data storage practices
+        me.noteCache = JSON.parse(data).data; 
         me.refresh();
     });
 
