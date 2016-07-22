@@ -19,7 +19,7 @@ $.post("/mod_access.php", {
         class:'StickyNote',
         module:me.mod_id
     }, function(data){   //get module, parse new notes, refresh on-screen content
-        me.noteCache = JSON.parse(JSON.parse(JSON.parse(data)[0].data)); //really shitty workaround for garbage data storage practices
+        me.noteCache = JSON.parse(data).data; //really shitty workaround for garbage data storage practices
         me.refresh();
     });
 
@@ -29,13 +29,14 @@ To mod_access.php saving and updating are one and the same.  The 'update' action
 
 ```javascript
 
-    var json = JSON.stringify(noteStack);
+    var json = JSON.stringify(noteStack);  //DON'T DO THIS
+    //noteStack is already converted to json upon upload
 
     $.post("/mod_access.php", {
         action:"update",
         class: "StickyNote",
         module:me.mid,
-        data:json
+        data:noteStack
     }, function(data){
         console.log(data);
     });
